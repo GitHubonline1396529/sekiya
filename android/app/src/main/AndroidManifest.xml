@@ -9,7 +9,7 @@
         android:allowBackup="false"
         android:enableOnBackInvokedCallback="true"
         android:name="${applicationName}"
-        android:icon="@drawable/sekiya">
+        android:icon="@mipmap/ic_launcher">
         <service
             android:name=".PlaybackService"
             android:foregroundServiceType="mediaPlayback"
