@@ -200,7 +200,11 @@ class BodyText extends StatelessWidget {
         h2: Theme.of(context).textTheme.titleLarge,
         h3: Theme.of(context).textTheme.titleMedium,
         a: TextStyle(color: Theme.of(context).colorScheme.primary),
-        code: TextStyle(color: Theme.of(context).colorScheme.onSurface, fontFamily: 'monospace'),
+        code: TextStyle(
+          color: Theme.of(context).colorScheme.onSurface,
+          fontFamily: 'monospace',
+          fontFamilyFallback: Preferences.monospaceFallbacks,
+        ),
         blockquotePadding: chat ? chatBlockquotePadding : null,
         blockquoteDecoration: chat ? chatBlockquoteDecoration(context) : null,
       ),

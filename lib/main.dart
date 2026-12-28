@@ -186,6 +186,7 @@ class _ApplicationState extends State<_Application> {
     return ThemeData(
       colorScheme: scheme.copyWith(surface: bg),
       fontFamily: settings.font,
+      fontFamilyFallback: settings.fontFallback,
       scaffoldBackgroundColor: bg,
       // A cached route snapshot can retain the thumbnail while the live Hero is in flight.
       pageTransitionsTheme: PageTransitionsTheme(

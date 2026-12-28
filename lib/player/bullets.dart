@@ -118,6 +118,8 @@ class _BulletOverlayState extends State<BulletOverlay> {
       _style = style;
       _options = DanmakuOption(
         fontSize: style.$1.toDouble(),
+        // canvas_danmaku accepts a single family, so CJK glyphs still depend
+        // on the system fallback here.
         fontFamily: Preferences.fonts[style.$4],
         fontWeight: 5,
         area: style.$2 / 100,

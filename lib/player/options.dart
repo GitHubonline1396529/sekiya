@@ -81,6 +81,7 @@ Future<PlayerMenuAction?> showPlayerMenu(
             data: ThemeData(
               colorScheme: scheme,
               fontFamily: prefs.font,
+              fontFamilyFallback: prefs.fontFallback,
               focusColor: prefs.tv ? scheme.primary.withValues(alpha: .36) : null,
             ),
             child: Material(

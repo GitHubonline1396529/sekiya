@@ -254,7 +254,57 @@ class Preferences extends ChangeNotifier {
     Color(0xff466b2b),
   ];
   static const fonts = <String?>[null, 'serif', 'monospace'];
+
+  // Generic serif and monospace only cover Western glyphs on some vendor ROMs.
+  // Try platform CJK serif/mono families before falling back to the system's
+  // default (usually sans-serif) Han font.
+  static const serifFallbacks = <String>[
+    'Noto Serif CJK SC',
+    'Noto Serif CJK TC',
+    'Noto Serif CJK JP',
+    'Noto Serif CJK KR',
+    'Source Han Serif SC',
+    'Source Han Serif CN',
+    'Source Han Serif TC',
+    'Noto Serif SC',
+    'Songti SC',
+    'Songti TC',
+    'STSong',
+    'SimSun',
+    'NSimSun',
+    'MingLiU',
+    'PMingLiU',
+    'MS Mincho',
+    'AR PL UMing CN',
+  ];
+
+  static const monospaceFallbacks = <String>[
+    'Noto Sans Mono CJK SC',
+    'Noto Sans Mono CJK TC',
+    'Noto Sans Mono CJK JP',
+    'Noto Sans Mono CJK KR',
+    'Source Han Mono SC',
+    'Sarasa Mono SC',
+    'NSimSun',
+    'SimSun',
+    'MS Gothic',
+    'MS Mincho',
+    'MingLiU',
+    'PMingLiU',
+    'Noto Sans CJK SC',
+    'Noto Sans CJK TC',
+    'Source Han Sans SC',
+    'PingFang SC',
+    'Microsoft YaHei',
+    'WenQuanYi Zen Hei',
+  ];
+
   String? get font => fonts[value(Choice.font)];
+  List<String>? get fontFallback => switch (font) {
+    'serif' => serifFallbacks,
+    'monospace' => monospaceFallbacks,
+    _ => null,
+  };
   Color get seed => value(Choice.customSeed) < 0
       ? colors[value(Choice.seed)]
       : Color(0xff000000 | value(Choice.customSeed));
